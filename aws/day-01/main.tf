@@ -1,0 +1,22 @@
+terraform {
+  required_version = ">= 1.10"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_s3_bucket" "first" {
+  bucket_prefix = "twd-day01-"
+}
+
+output "bucket_name" {
+  value = aws_s3_bucket.first.bucket
+}
